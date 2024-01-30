@@ -16,9 +16,9 @@ using TelnetNegotiationCore.Models;
 
 # Example Application
 ## Creating a Server
-See: [Example](../../tree/main/TelnetNegotiationCore.TestServer)
+See: [Example](../tree/main/TelnetNegotiationCore.TestServer)
 ## Creating a Client
-See: [Example](../../tree/main/TelnetNegotiationCore.TestClient)
+See: [Example](../tree/main/TelnetNegotiationCore.TestClient)
 ## Configuring Logging
 For production code, it is wise to turn Logging to a separate file, or to turn off any logging outside of Error & Fatal.
 It is recommended to use a library like [Serilog](https://github.com/serilog/serilog/wiki) to inject into the Microsoft Logger in order to more easily support custom workflows. 
