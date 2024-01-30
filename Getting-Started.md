@@ -19,3 +19,29 @@ using TelnetNegotiationCore.Models;
 See: [Example](../..//tree/main/TelnetNegotiationCore.TestServer)
 ## Creating a Client
 See: [Example](../..//tree/main/TelnetNegotiationCore.TestClient)
+## Configuring Logging
+For production code, it is wise to turn Logging to a separate file, or to turn off any logging outside of Error & Fatal.
+It is recommended to use a library like [Serilog](https://github.com/serilog/serilog/wiki) to inject into the Microsoft Logger in order to more easily support custom workflows. 
+
+```csharp
+// An example from our Test Client - modified to set the Minimum Level to Error and above (Fatal).
+var log = new LoggerConfiguration()
+  .Enrich.FromLogContext()
+  .WriteTo.Console()
+  .CreateLogger();
+
+Log.Logger = log;
+
+var builder = Host.CreateDefaultBuilder(args)
+    .ConfigureServices(services =>
+    {
+      services.AddTransient<MockPipelineClient>();
+    });
+
+var host = builder.ConfigureLogging(logging =>
+{
+  logging.ClearProviders();
+  logging.AddSerilog();
+  logging.SetMinimumLevel(LogLevel.Error);
+}).Build();
+```
