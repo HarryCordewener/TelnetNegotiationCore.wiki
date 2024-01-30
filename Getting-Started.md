@@ -13,3 +13,9 @@ using TelnetNegotiationCore.Interpreters;
 using TelnetNegotiationCore.Handlers;
 using TelnetNegotiationCore.Models;
 ```
+
+# Example Application
+## Creating a Server
+See: [Example](../..//tree/main/TelnetNegotiationCore.TestServer)
+## Creating a Client
+See: [Example](../..//tree/main/TelnetNegotiationCore.TestClient)
